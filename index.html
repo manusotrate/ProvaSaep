@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliação - Provas Online</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">📝 Sistema de Avaliação</h1>
+                <div class="user-info">
+                    <span class="user-name">João Silva</span>
+                    <div class="avatar">JS</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>Progresso da Prova</span>
+                <span class="progress-text">Questão <span id="current-question">1</span> de <span id="total-questions">10</span></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="exam-card">
+                <!-- Question Header -->
+                <div class="question-header">
+                    <div class="question-number">
+                        <span class="label">Questão</span>
+                        <span class="number" id="question-num">01</span>
+                    </div>
+                    <div class="question-type" id="question-type">Múltipla Escolha</div>
+                </div>
+
+                <!-- Question Content -->
+                <div class="question-content">
+                    <h2 class="question-title" id="question-title">
+                        Qual é a definição correta de algoritmo?
+                    </h2>
+                    <p class="question-description" id="question-description">
+                        Escolha a alternativa que melhor define o conceito de algoritmo na ciência da computação.
+                    </p>
+                </div>
+
+                <!-- Answer Options -->
+                <div class="answers-container" id="answers-container">
+                    <div class="answer-option">
+                        <input type="radio" id="option1" name="answer" value="A">
+                        <label for="option1">
+                            <span class="option-letter">A</span>
+                            <span class="option-text">Um programa de computador escrito em linguagem de programação específica</span>
+                        </label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" id="option2" name="answer" value="B">
+                        <label for="option2">
+                            <span class="option-letter">B</span>
+                            <span class="option-text">Uma sequência finita de instruções bem definidas para resolver um problema</span>
+                        </label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" id="option3" name="answer" value="C">
+                        <label for="option3">
+                            <span class="option-letter">C</span>
+                            <span class="option-text">Um tipo de hardware usado para processamento de dados</span>
+                        </label>
+                    </div>
+                    <div class="answer-option">
+                        <input type="radio" id="option4" name="answer" value="D">
+                        <label for="option4">
+                            <span class="option-letter">D</span>
+                            <span class="option-text">Uma ferramenta de design gráfico para criar interfaces</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Essay Answer (hidden by default) -->
+                <div class="essay-container" id="essay-container" style="display: none;">
+                    <textarea id="essay-answer" placeholder="Digite sua resposta aqui..." rows="10"></textarea>
+                    <div class="character-count">
+                        <span id="char-count">0</span> / 1000 caracteres
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary" id="prev-btn" disabled>
+                        ← Anterior
+                    </button>
+                    <button class="btn btn-primary" id="save-btn">
+                        💾 Salvar Resposta
+                    </button>
+                    <button class="btn btn-secondary" id="next-btn">
+                        Próxima →
+                    </button>
+                </div>
+
+                <!-- Question Navigator -->
+                <div class="question-navigator">
+                    <h3>Navegação Rápida</h3>
+                    <div class="question-grid" id="question-grid">
+                        <button class="question-btn active">1</button>
+                        <button class="question-btn">2</button>
+                        <button class="question-btn">3</button>
+                        <button class="question-btn answered">4</button>
+                        <button class="question-btn">5</button>
+                        <button class="question-btn answered">6</button>
+                        <button class="question-btn">7</button>
+                        <button class="question-btn">8</button>
+                        <button class="question-btn">9</button>
+                        <button class="question-btn">10</button>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-color current"></span>
+                            <span>Atual</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color answered"></span>
+                            <span>Respondida</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color unanswered"></span>
+                            <span>Não respondida</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finish Button -->
+                <div class="finish-section">
+                    <button class="btn btn-finish" id="finish-btn">
+                        ✓ Finalizar Prova
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Timer -->
+        <div class="timer-widget">
+            <div class="timer-icon">⏱️</div>
+            <div class="timer-content">
+                <span class="timer-label">Tempo Restante</span>
+                <span class="timer-value" id="timer">01:45:00</span>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            <span class="notification-icon">✓</span>
+            <span class="notification-text">Resposta salva com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal" id="finish-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Finalizar Prova</h2>
+            </div>
+            <div class="modal-body">
+                <p>Você está prestes a finalizar a prova. Tem certeza?</p>
+                <div class="modal-stats">
+                    <div class="stat">
+                        <span class="stat-number">2</span>
+                        <span class="stat-label">Respondidas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">8</span>
+                        <span class="stat-label">Não respondidas</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-finish">Cancelar</button>
+                <button class="btn btn-primary" id="confirm-finish">Finalizar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
