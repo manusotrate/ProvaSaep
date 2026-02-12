@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — Sistema de Avaliação</title>
+
+    <!-- reutiliza as variáveis e estilos principais -->
+    <link rel="stylesheet" href="index.css">
+    <!-- estilos específicos da tela de login -->
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <main class="login-wrapper">
+        <div class="login-card" role="main" aria-labelledby="login-title">
+            <div class="login-brand">
+                <div class="brand-logo">📝</div>
+                <h1 id="login-title">Sistema de Avaliação</h1>
+                <p class="brand-sub">Entrar para continuar nas provas</p>
+            </div>
+
+            <form id="login-form" class="login-form" autocomplete="on" novalidate>
+                <label class="field">
+                    <span class="field-label">E‑mail</span>
+                    <input type="email" name="email" id="email" required placeholder="seu@exemplo.com" />
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Senha</span>
+                    <input type="password" name="password" id="password" required placeholder="••••••••" />
+                </label>
+
+                <div class="row between">
+                    <label class="checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span>Manter conectado</span>
+                    </label>
+                    <a class="link-muted" href="#" id="forgot-link">Esqueceu a senha?</a>
+                </div>
+
+                <button class="btn btn-primary full" type="submit">Entrar</button>
+
+                <div class="divider">ou</div>
+
+                <button type="button" class="btn btn-secondary full" id="guest-btn">Entrar como visitante</button>
+
+                <p class="signup-note">
+                    Não tem conta? <a href="index.html">Voltar</a>
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        // validação mínima e demonstração
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value;
+            if (!email || !pass) {
+                alert('Preencha e‑mail e senha.');
+                return;
+            }
+            // aqui você chamaria API de autenticação
+            alert('Login simulado: ' + email);
+        });
+    </script>
+</body>
+</html>

@@ -1,192 +1,263 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Avaliação - Provas Online</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sistema de Avaliação</title>
     <link rel="stylesheet" href="index.css">
+    <style>
+        /* Estilos específicos da página inicial */
+        .landing-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.05), rgba(168, 85, 247, 0.05));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .background-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            top: -200px;
+            right: -200px;
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(225deg, var(--secondary), var(--accent));
+            bottom: -150px;
+            left: -150px;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+
+        .landing-content {
+            text-align: center;
+            max-width: 600px;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .landing-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: var(--shadow-xl);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: var(--shadow-xl); }
+            50% { box-shadow: 0 20px 80px rgba(124, 58, 237, 0.4); }
+        }
+
+        .landing-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .landing-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .landing-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(233, 213, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(168, 85, 247, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .feature-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .landing-title {
+                font-size: 36px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .landing-actions {
+                flex-direction: column;
+            }
+
+            .landing-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-content">
-                <h1 class="logo">📝 Sistema de Avaliação</h1>
-                <div class="user-info">
-                    <span class="user-name">João Silva</span>
-                    <div class="avatar">JS</div>
-                </div>
-            </div>
-        </header>
-
-        <!-- Progress Bar -->
-        <div class="progress-container">
-            <div class="progress-info">
-                <span>Progresso da Prova</span>
-                <span class="progress-text">Questão <span id="current-question">1</span> de <span id="total-questions">10</span></span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress-fill"></div>
-            </div>
-        </div>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <div class="exam-card">
-                <!-- Question Header -->
-                <div class="question-header">
-                    <div class="question-number">
-                        <span class="label">Questão</span>
-                        <span class="number" id="question-num">01</span>
-                    </div>
-                    <div class="question-type" id="question-type">Múltipla Escolha</div>
-                </div>
-
-                <!-- Question Content -->
-                <div class="question-content">
-                    <h2 class="question-title" id="question-title">
-                        Qual é a definição correta de algoritmo?
-                    </h2>
-                    <p class="question-description" id="question-description">
-                        Escolha a alternativa que melhor define o conceito de algoritmo na ciência da computação.
-                    </p>
-                </div>
-
-                <!-- Answer Options -->
-                <div class="answers-container" id="answers-container">
-                    <div class="answer-option">
-                        <input type="radio" id="option1" name="answer" value="A">
-                        <label for="option1">
-                            <span class="option-letter">A</span>
-                            <span class="option-text">Um programa de computador escrito em linguagem de programação específica</span>
-                        </label>
-                    </div>
-                    <div class="answer-option">
-                        <input type="radio" id="option2" name="answer" value="B">
-                        <label for="option2">
-                            <span class="option-letter">B</span>
-                            <span class="option-text">Uma sequência finita de instruções bem definidas para resolver um problema</span>
-                        </label>
-                    </div>
-                    <div class="answer-option">
-                        <input type="radio" id="option3" name="answer" value="C">
-                        <label for="option3">
-                            <span class="option-letter">C</span>
-                            <span class="option-text">Um tipo de hardware usado para processamento de dados</span>
-                        </label>
-                    </div>
-                    <div class="answer-option">
-                        <input type="radio" id="option4" name="answer" value="D">
-                        <label for="option4">
-                            <span class="option-letter">D</span>
-                            <span class="option-text">Uma ferramenta de design gráfico para criar interfaces</span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Essay Answer (hidden by default) -->
-                <div class="essay-container" id="essay-container" style="display: none;">
-                    <textarea id="essay-answer" placeholder="Digite sua resposta aqui..." rows="10"></textarea>
-                    <div class="character-count">
-                        <span id="char-count">0</span> / 1000 caracteres
-                    </div>
-                </div>
-
-                <!-- Navigation Buttons -->
-                <div class="navigation-buttons">
-                    <button class="btn btn-secondary" id="prev-btn" disabled>
-                        ← Anterior
-                    </button>
-                    <button class="btn btn-primary" id="save-btn">
-                        💾 Salvar Resposta
-                    </button>
-                    <button class="btn btn-secondary" id="next-btn">
-                        Próxima →
-                    </button>
-                </div>
-
-                <!-- Question Navigator -->
-                <div class="question-navigator">
-                    <h3>Navegação Rápida</h3>
-                    <div class="question-grid" id="question-grid">
-                        <button class="question-btn active">1</button>
-                        <button class="question-btn">2</button>
-                        <button class="question-btn">3</button>
-                        <button class="question-btn answered">4</button>
-                        <button class="question-btn">5</button>
-                        <button class="question-btn answered">6</button>
-                        <button class="question-btn">7</button>
-                        <button class="question-btn">8</button>
-                        <button class="question-btn">9</button>
-                        <button class="question-btn">10</button>
-                    </div>
-                    <div class="legend">
-                        <div class="legend-item">
-                            <span class="legend-color current"></span>
-                            <span>Atual</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color answered"></span>
-                            <span>Respondida</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-color unanswered"></span>
-                            <span>Não respondida</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Finish Button -->
-                <div class="finish-section">
-                    <button class="btn btn-finish" id="finish-btn">
-                        ✓ Finalizar Prova
-                    </button>
-                </div>
-            </div>
-        </main>
-
-        <!-- Timer -->
-        <div class="timer-widget">
-            <div class="timer-icon">⏱️</div>
-            <div class="timer-content">
-                <span class="timer-label">Tempo Restante</span>
-                <span class="timer-value" id="timer">01:45:00</span>
-            </div>
-        </div>
-
-        <!-- Notification -->
-        <div class="notification" id="notification">
-            <span class="notification-icon">✓</span>
-            <span class="notification-text">Resposta salva com sucesso!</span>
-        </div>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
     </div>
 
-    <!-- Modal de Confirmação -->
-    <div class="modal" id="finish-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Finalizar Prova</h2>
+    <main class="landing-page">
+        <div class="landing-content">
+            <div class="landing-logo">📝</div>
+            
+            <h1 class="landing-title">Sistema de Avaliação</h1>
+            <p class="landing-subtitle">
+                Plataforma moderna para realização de provas e avaliações online.
+                Faça login para acessar suas provas disponíveis.
+            </p>
+
+            <div class="landing-actions">
+                <a href="login.html" class="btn btn-primary btn-lg">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                    Fazer Login
+                </a>
+                <a href="#features" class="btn btn-outline btn-lg">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Saiba Mais
+                </a>
             </div>
-            <div class="modal-body">
-                <p>Você está prestes a finalizar a prova. Tem certeza?</p>
-                <div class="modal-stats">
-                    <div class="stat">
-                        <span class="stat-number">2</span>
-                        <span class="stat-label">Respondidas</span>
+
+            <div class="feature-grid" id="features">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Rápido e Eficiente</div>
+                    <div class="feature-description">
+                        Interface moderna e responsiva para uma experiência fluida
                     </div>
-                    <div class="stat">
-                        <span class="stat-number">8</span>
-                        <span class="stat-label">Não respondidas</span>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">Seguro</div>
+                    <div class="feature-description">
+                        Sistema confiável com salvamento automático de respostas
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Resultados Detalhados</div>
+                    <div class="feature-description">
+                        Visualize seu desempenho com estatísticas completas
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" id="cancel-finish">Cancelar</button>
-                <button class="btn btn-primary" id="confirm-finish">Finalizar</button>
-            </div>
         </div>
-    </div>
+    </main>
 
-    <script src="script.js"></script>
+    <script>
+        // Verifica se o usuário já está logado
+        window.addEventListener('load', () => {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                // Redireciona automaticamente para o dashboard se já estiver logado
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Smooth scroll para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
